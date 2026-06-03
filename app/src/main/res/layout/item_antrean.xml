@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="2dp"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="2dp"
+    android:background="@drawable/card_background"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <!-- NO + WAKTU -->
+    <LinearLayout
+        android:layout_width="70dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtNoAntrean"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="A-001"
+            android:textColor="#111111"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/txtWaktu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="10:30 WITA"
+            android:textColor="#8A8A8A"
+            android:textSize="11sp"/>
+    </LinearLayout>
+
+    <!-- RESEP -->
+    <TextView
+        android:id="@+id/txtResep"
+        android:layout_width="75dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="R-001"
+        android:textColor="#222222"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
+    <!-- PENDAFTARAN -->
+    <TextView
+        android:id="@+id/txtPendaftaran"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="REG-007"
+        android:textColor="#444444"
+        android:textSize="14sp"/>
+
+    <!-- AKSI -->
+    <ImageButton
+        android:id="@+id/btnSelesai"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/button_primary"
+        android:padding="10dp"
+        android:src="@drawable/check"
+        android:scaleType="centerInside"
+        android:contentDescription="Selesai"/>
+</LinearLayout>

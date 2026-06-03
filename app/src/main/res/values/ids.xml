@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="main" type="id" />
+    <item name="txtNomor" type="id" />
+    <item name="txtReg" type="id" />
+    <item name="txtKode" type="id" />
+    <item name="txtNama" type="id" />
+    <item name="txtHarga" type="id" />
+    <item name="txtStok" type="id" />
+</resources>

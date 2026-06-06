@@ -1,6 +1,9 @@
+package com.example.simrsapotek
+
 data class Antrean(
-    val noAntrean: String,
-    val noResep: String,
-    val reg: String,
-    val waktu: String
+    val idPendaftaran: String,
+    val noAntrian: String,
+    val namaPasien: String,
+    val unitPoli: String,
+    val statusBayar: String
 )

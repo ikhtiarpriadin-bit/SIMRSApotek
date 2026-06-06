@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="#F5F5F5"
     android:orientation="vertical">
 
@@ -11,40 +12,61 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="120dp"
-        android:paddingTop="28dp"
         android:background="@drawable/header_blue"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="16dp">
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:paddingTop="28dp">
 
-        <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/logo_rs"
-            android:contentDescription="Logo RS"/>
-
+        <!-- BAGIAN KIRI -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <TextView
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/logo_rs"
+                android:contentDescription="Logo RS"/>
+
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_semibold"
-                android:text="Rumah Sakit Delta"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_light"
-                android:text="Dedikasi Untuk Kesembuhan"
-                android:textColor="#DDFFFFFF" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="Rumah Sakit Delta"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_light"
+                    android:text="Dedikasi Untuk Kesembuhan"
+                    android:textColor="#DDFFFFFF" />
+            </LinearLayout>
+
         </LinearLayout>
+
+        <!-- LOGOUT -->
+        <ImageButton
+            android:id="@+id/btnLogout"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Logout"
+            android:padding="8dp"
+            android:src="@drawable/logout"
+            app:tint="#FFFFFF"/>
 
     </LinearLayout>
 
@@ -71,9 +93,9 @@
         android:text="Kelola penyerahan obat kepada pasien yang sudah membayar di kasir"
         android:textColor="#666666" />
 
-
     <!-- SEARCH -->
     <EditText
+        android:id="@+id/edtSearchAntrean"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_margin="16dp"
@@ -81,7 +103,7 @@
         android:drawableStart="@drawable/search"
         android:drawablePadding="10dp"
         android:fontFamily="@font/poppins_medium"
-        android:hint="Cari No Antrean / No Resep"
+        android:hint="Cari No Antrean / Nama Pasien"
         android:paddingStart="16dp"
         android:textSize="16sp" />
 
@@ -99,44 +121,58 @@
             android:layout_height="wrap_content"
             android:background="@drawable/header_blue"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="35dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="ID"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="12sp"/>
 
             <TextView
                 android:layout_width="70dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="NO"
+                android:text="ANTRIAN"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="80dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="RESEP"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                android:textSize="12sp"/>
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="PENDAFTARAN"
+                android:text="NAMA"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                android:textSize="12sp"/>
 
             <TextView
                 android:layout_width="60dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
+                android:text="STATUS"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="12sp"/>
+
+            <TextView
+                android:layout_width="45dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
                 android:text="AKSI"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                android:textSize="12sp"/>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
-    <!-- Recycler -->
+
+    <!-- RECYCLER -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerAntrean"
         android:layout_width="match_parent"

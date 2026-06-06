@@ -2,71 +2,81 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="2dp"
     android:layout_marginStart="16dp"
     android:layout_marginEnd="16dp"
     android:layout_marginBottom="2dp"
     android:background="@drawable/card_background"
     android:orientation="horizontal"
-    android:padding="14dp">
+    android:gravity="center_vertical"
+    android:padding="12dp">
 
-    <!-- NO + WAKTU -->
-    <LinearLayout
-        android:layout_width="70dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/txtNoAntrean"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="A-001"
-            android:textColor="#111111"
-            android:textSize="15sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:id="@+id/txtWaktu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="10:30 WITA"
-            android:textColor="#8A8A8A"
-            android:textSize="11sp"/>
-    </LinearLayout>
-
-    <!-- RESEP -->
     <TextView
-        android:id="@+id/txtResep"
-        android:layout_width="75dp"
+        android:id="@+id/txtIdPendaftaran"
+        android:layout_width="35dp"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="R-001"
-        android:textColor="#222222"
-        android:textSize="14sp"
-        android:textStyle="bold"/>
+        android:text="1"
+        android:textColor="#111111"
+        android:textStyle="bold" />
 
-    <!-- PENDAFTARAN -->
     <TextView
-        android:id="@+id/txtPendaftaran"
+        android:id="@+id/txtNoAntrean"
+        android:layout_width="65dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="B003"
+        android:textColor="#111111"
+        android:textStyle="bold" />
+
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:gravity="center"
-        android:text="REG-007"
-        android:textColor="#444444"
-        android:textSize="14sp"/>
+        android:orientation="vertical">
 
-    <!-- AKSI -->
+        <TextView
+            android:id="@+id/txtNamaPasien"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rahmat Hidayat"
+            android:textColor="#222222"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/txtUnitPoli"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Poli Jantung"
+            android:textColor="#666666"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtStatusBayar"
+        android:layout_width="65dp"
+        android:layout_height="32dp"
+        android:gravity="center"
+        android:background="@drawable/status_belum_lunas"
+        android:text="Belum"
+        android:textColor="#E53935"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
     <ImageButton
-        android:id="@+id/btnSelesai"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:background="@drawable/button_primary"
+        android:id="@+id/btnAksi"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/button_lock_gray"
+        android:src="@drawable/ic_lock"
         android:padding="10dp"
-        android:src="@drawable/check"
-        android:scaleType="centerInside"
-        android:contentDescription="Selesai"/>
+        app:tint="#FFFFFF"
+        android:contentDescription="Aksi" />
+
 </LinearLayout>

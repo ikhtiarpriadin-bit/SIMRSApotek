@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
+import java.text.NumberFormat
+import java.util.Locale
 
 class ObatActivity : AppCompatActivity() {
 
@@ -78,10 +80,20 @@ class ObatActivity : AppCompatActivity() {
                     val jsonObject =
                         response.getJSONObject(i)
 
+                    val hargaAngka =
+                        jsonObject.getString("harga_jual")
+                            .toDouble()
+                            .toInt()
+
+                    val hargaFormat =
+                        NumberFormat.getNumberInstance(
+                            Locale("id", "ID")
+                        ).format(hargaAngka)
+
                     val obat = Obat(
                         jsonObject.getString("id_obat"),
                         jsonObject.getString("nama_obat"),
-                        "Rp ${jsonObject.getString("harga_jual")}",
+                        "Rp $hargaFormat",
                         "Stok: ${jsonObject.getString("stok")}"
                     )
 

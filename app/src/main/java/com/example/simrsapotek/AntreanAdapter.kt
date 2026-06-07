@@ -1,5 +1,5 @@
 package com.example.simrsapotek
-
+import android.content.Intent
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
@@ -46,6 +46,40 @@ class AntreanAdapter(
             holder.btnAksi.setImageResource(R.drawable.check)
             holder.btnAksi.setBackgroundResource(R.drawable.button_primary)
             holder.btnAksi.isEnabled = true
+            holder.btnAksi.setOnClickListener {
+
+                val intent = Intent(
+                    holder.itemView.context,
+                    DetailResepActivity::class.java
+                )
+
+                intent.putExtra(
+                    "id_pendaftaran",
+                    antrean.idPendaftaran
+                )
+
+                intent.putExtra(
+                    "no_antrian",
+                    antrean.noAntrian
+                )
+
+                intent.putExtra(
+                    "nama_pasien",
+                    antrean.namaPasien
+                )
+
+                intent.putExtra(
+                    "unit_poli",
+                    antrean.unitPoli
+                )
+
+                intent.putExtra(
+                    "obat_json",
+                    antrean.obatJson
+                )
+
+                holder.itemView.context.startActivity(intent)
+            }
         } else {
             holder.txtStatusBayar.text = "Belum"
             holder.txtStatusBayar.setTextColor(Color.parseColor("#E53935"))

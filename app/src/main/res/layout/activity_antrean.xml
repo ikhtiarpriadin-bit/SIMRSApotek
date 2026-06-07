@@ -126,48 +126,53 @@
             <TextView
                 android:layout_width="35dp"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
                 android:gravity="center"
                 android:text="ID"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="70dp"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
                 android:gravity="center"
                 android:text="ANTRIAN"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:gravity="center"
+                android:fontFamily="@font/poppins_bold"
+                android:gravity="center|left"
                 android:text="NAMA"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="60dp"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
                 android:gravity="center"
                 android:text="STATUS"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="45dp"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
                 android:gravity="center"
                 android:text="AKSI"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

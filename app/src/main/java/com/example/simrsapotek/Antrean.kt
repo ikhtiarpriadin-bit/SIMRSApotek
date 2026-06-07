@@ -5,5 +5,6 @@ data class Antrean(
     val noAntrian: String,
     val namaPasien: String,
     val unitPoli: String,
-    val statusBayar: String
+    val statusBayar: String,
+    val obatJson: String
 )

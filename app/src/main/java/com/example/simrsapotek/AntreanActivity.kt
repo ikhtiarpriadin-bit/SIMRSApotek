@@ -43,12 +43,16 @@ class AntreanActivity : AppCompatActivity() {
                 for (i in 0 until response.length()) {
                     val jsonObject = response.getJSONObject(i)
 
+                    val obatJson =
+                        jsonObject.getJSONArray("obat").toString()
+
                     val antrean = Antrean(
                         jsonObject.getString("id_pendaftaran"),
                         jsonObject.getString("no_antrian"),
                         jsonObject.getString("nama_pasien"),
                         jsonObject.getString("unit_poli"),
-                        jsonObject.getString("status_bayar")
+                        jsonObject.getString("status_bayar"),
+                        obatJson
                     )
 
                     listAntrean.add(antrean)

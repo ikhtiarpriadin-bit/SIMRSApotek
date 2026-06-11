@@ -81,7 +81,7 @@ class AntreanAdapter(
                 holder.itemView.context.startActivity(intent)
             }
         } else {
-            holder.txtStatusBayar.text = "Belum"
+            holder.txtStatusBayar.text = "Belum\nLunas"
             holder.txtStatusBayar.setTextColor(Color.parseColor("#E53935"))
             holder.txtStatusBayar.setBackgroundResource(R.drawable.status_belum_lunas)
 

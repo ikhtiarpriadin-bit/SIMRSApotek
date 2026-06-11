@@ -6,6 +6,7 @@
 
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -15,16 +16,15 @@
         android:theme="@style/Theme.SIMRSApotek">
 
         <activity
-            android:name=".EditObatActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".TambahObatActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".LoginActivity"
-            android:exported="false" />
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
 
         <activity
             android:name=".ObatActivity"
@@ -32,15 +32,18 @@
 
         <activity
             android:name=".AntreanActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="true" />
 
         <activity
             android:name=".DetailResepActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TambahObatActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditObatActivity"
             android:exported="false" />
 
         <activity

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="6dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- NO -->
+        <TextView
+            android:id="@+id/txtNo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:gravity="center"
+            android:background="@drawable/button_primary"
+            android:text="1"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+
+        <!-- ID -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:text="ID Pendaftaran"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtIdPendaftaran"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1"/>
+        </LinearLayout>
+
+        <!-- PASIEN -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:text="Nama Pasien"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtNamaPasien"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rahmad Aprianto"/>
+        </LinearLayout>
+
+        <!-- OBAT -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Obat yang Diberikan"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/txtObat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="• Cetirizine 10mg (2)\n• Salbutilol Nebules (3)"
+            android:textSize="13sp"/>
+
+        <!-- TOTAL -->
+        <TextView
+            android:id="@+id/txtTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/status_lunas"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="6 pcs"
+            android:textStyle="bold"/>
+
+        <!-- WAKTU -->
+        <TextView
+            android:id="@+id/txtWaktu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="06-06-2026 12:27:43"/>
+
+        <!-- STATUS -->
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/status_lunas"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="Diserahkan"
+            android:textColor="#2E7D32"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

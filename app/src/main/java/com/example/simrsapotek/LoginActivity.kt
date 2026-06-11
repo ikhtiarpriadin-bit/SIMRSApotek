@@ -6,6 +6,10 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.android.volley.Request
+import com.android.volley.toolbox.JsonObjectRequest
+import com.android.volley.toolbox.Volley
+import org.json.JSONObject
 
 class LoginActivity : AppCompatActivity() {
 
@@ -19,35 +23,6 @@ class LoginActivity : AppCompatActivity() {
 
         edtEmail = findViewById(R.id.edtEmail)
         edtPassword = findViewById(R.id.edtPassword)
-        var passwordVisible = false
-
-        edtPassword.setOnTouchListener { _, event ->
-            val drawableEnd = 2
-
-            if (event.action == android.view.MotionEvent.ACTION_UP) {
-                if (event.rawX >= edtPassword.right - edtPassword.compoundDrawables[drawableEnd].bounds.width() - edtPassword.paddingEnd) {
-
-                    passwordVisible = !passwordVisible
-
-                    if (passwordVisible) {
-                        edtPassword.inputType =
-                            android.text.InputType.TYPE_CLASS_TEXT or
-                                    android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                    } else {
-                        edtPassword.inputType =
-                            android.text.InputType.TYPE_CLASS_TEXT or
-                                    android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-                    }
-
-                    edtPassword.setSelection(edtPassword.text.length)
-                    true
-                } else {
-                    false
-                }
-            } else {
-                false
-            }
-        }
         btnLogin = findViewById(R.id.btnLogin)
 
         btnLogin.setOnClickListener {
@@ -60,38 +35,91 @@ class LoginActivity : AppCompatActivity() {
                     "Email dan password wajib diisi",
                     Toast.LENGTH_SHORT
                 ).show()
-                return@setOnClickListener
+            } else {
+                loginApi(email, password)
             }
+        }
+    }
 
-            when {
-                email == "admin@rs.com" && password == "12345" -> {
-                    startActivity(
-                        Intent(
-                            this,
-                            ObatActivity::class.java
-                        )
-                    )
-                    finish()
-                }
+    private fun loginApi(email: String, password: String) {
+        val url =
+            "https://farmasi4d06.vps-poliban.my.id/backend/api/api_login.php"
 
-                email == "apoteker@rs.com" && password == "12345" -> {
-                    startActivity(
-                        Intent(
-                            this,
-                            AntreanActivity::class.java
-                        )
-                    )
-                    finish()
-                }
+        val jsonBody = JSONObject()
+        jsonBody.put("email", email)
+        jsonBody.put("password", password)
 
-                else -> {
+        val request = JsonObjectRequest(
+            Request.Method.POST,
+            url,
+            jsonBody,
+            { response ->
+
+                val status =
+                    response.getString("status")
+
+                if (status == "success") {
+                    val data =
+                        response.getJSONObject("data")
+
+                    val role =
+                        data.getString("role_name")
+
                     Toast.makeText(
                         this,
-                        "Email atau password tidak sesuai",
+                        "Login berhasil sebagai $role",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    if (role == "admin") {
+                        startActivity(
+                            Intent(
+                                this,
+                                ObatActivity::class.java
+                            )
+                        )
+                        finish()
+                    } else if (role == "apoteker") {
+                        startActivity(
+                            Intent(
+                                this,
+                                AntreanActivity::class.java
+                            )
+                        )
+                        finish()
+                    } else {
+                        Toast.makeText(
+                            this,
+                            "Role tidak dikenali",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } else {
+                    val message =
+                        response.optString(
+                            "message",
+                            "Login gagal"
+                        )
+
+                    Toast.makeText(
+                        this,
+                        message,
                         Toast.LENGTH_SHORT
                     ).show()
                 }
+            },
+            { error ->
+                Toast.makeText(
+                    this,
+                    "Gagal terhubung ke server",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                error.printStackTrace()
             }
-        }
+        )
+
+        Volley.newRequestQueue(this).add(request)
     }
 }

@@ -1,16 +1,19 @@
 package com.example.simrsapotek
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -46,6 +49,31 @@ class ObatActivity : AppCompatActivity() {
                     TambahObatActivity::class.java
                 )
             )
+        }
+
+        val bottomNav =
+            findViewById<BottomNavigationView>(
+                R.id.bottomNavAdmin
+            )
+
+        bottomNav.selectedItemId =
+            R.id.menu_obat
+
+        bottomNav.setOnItemSelectedListener { item ->
+
+            when (item.itemId) {
+
+                R.id.menu_obat -> {
+                    true
+                }
+
+                R.id.menu_logout -> {
+                    tampilkanDialogLogout()
+                    true
+                }
+
+                else -> false
+            }
         }
 
         getDataObat()
@@ -111,5 +139,53 @@ class ObatActivity : AppCompatActivity() {
         )
 
         requestQueue.add(request)
+    }
+
+    private fun tampilkanDialogLogout() {
+
+        val dialogView =
+            layoutInflater.inflate(
+                R.layout.dialog_logout,
+                null
+            )
+
+        val dialog =
+            AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create()
+
+        dialog.window?.setBackgroundDrawableResource(
+            android.R.color.transparent
+        )
+
+        val btnTidak =
+            dialogView.findViewById<TextView>(
+                R.id.btnTidakLogout
+            )
+
+        val btnYa =
+            dialogView.findViewById<TextView>(
+                R.id.btnYaLogout
+            )
+
+        btnTidak.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        btnYa.setOnClickListener {
+
+            dialog.dismiss()
+
+            startActivity(
+                Intent(
+                    this,
+                    LoginActivity::class.java
+                )
+            )
+
+            finish()
+        }
+
+        dialog.show()
     }
 }

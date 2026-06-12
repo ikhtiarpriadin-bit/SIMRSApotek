@@ -29,23 +29,24 @@ class AntreanActivity : AppCompatActivity() {
         adapter = AntreanAdapter(listAntrean)
         recyclerAntrean.adapter = adapter
 
-        getDataAntrean()
-
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+
+        bottomNav.selectedItemId = R.id.menu_antrean
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
 
-                R.id.menu_antrean -> {
-                    true
-                }
+                R.id.menu_antrean -> true
 
                 R.id.menu_riwayat -> {
-                    Toast.makeText(
-                        this,
-                        "Riwayat belum tersedia",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    startActivity(
+                        Intent(this, RiwayatActivity::class.java)
+                    )
+                    overridePendingTransition(
+                        android.R.anim.fade_in,
+                        android.R.anim.fade_out
+                    )
+                    finish()
                     true
                 }
 
@@ -58,7 +59,7 @@ class AntreanActivity : AppCompatActivity() {
             }
         }
 
-        bottomNav.selectedItemId = R.id.menu_antrean
+        getDataAntrean()
     }
 
     private fun getDataAntrean() {
@@ -73,13 +74,6 @@ class AntreanActivity : AppCompatActivity() {
             url,
             null,
             { response ->
-
-                Toast.makeText(
-                    this,
-                    "Jumlah antrean: ${response.length()}",
-                    Toast.LENGTH_SHORT
-                ).show()
-
                 listAntrean.clear()
 
                 for (i in 0 until response.length()) {
@@ -104,24 +98,11 @@ class AntreanActivity : AppCompatActivity() {
                 adapter.notifyDataSetChanged()
             },
             { error ->
-                val statusCode =
-                    error.networkResponse?.statusCode
-
-                val body =
-                    error.networkResponse?.data?.let {
-                        String(it)
-                    }
-
                 Toast.makeText(
                     this,
                     "Error: ${error.javaClass.simpleName}",
                     Toast.LENGTH_LONG
                 ).show()
-
-                println("ANTREAN ERROR TYPE = ${error.javaClass.simpleName}")
-                println("ANTREAN ERROR MESSAGE = ${error.message}")
-                println("ANTREAN ERROR STATUS = $statusCode")
-                println("ANTREAN ERROR BODY = $body")
 
                 error.printStackTrace()
             }

@@ -27,6 +27,10 @@
         </activity>
 
         <activity
+            android:name=".RiwayatActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ObatActivity"
             android:exported="false" />
 

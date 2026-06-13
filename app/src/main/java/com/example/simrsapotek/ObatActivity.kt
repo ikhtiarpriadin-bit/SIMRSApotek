@@ -3,8 +3,11 @@ package com.example.simrsapotek
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -22,7 +25,9 @@ class ObatActivity : AppCompatActivity() {
     private lateinit var recyclerObat: RecyclerView
     private lateinit var progressBar: ProgressBar
     private lateinit var adapter: ObatAdapter
+
     private val listObat = mutableListOf<Obat>()
+    private val listObatFull = mutableListOf<Obat>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +35,9 @@ class ObatActivity : AppCompatActivity() {
 
         recyclerObat = findViewById(R.id.recyclerObat)
         progressBar = findViewById(R.id.progressBar)
+
+        val edtSearchObat =
+            findViewById<EditText>(R.id.edtSearchObat)
 
         recyclerObat.layoutManager =
             LinearLayoutManager(this)
@@ -50,6 +58,35 @@ class ObatActivity : AppCompatActivity() {
                 )
             )
         }
+
+        edtSearchObat.addTextChangedListener(
+            object : TextWatcher {
+
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
+                }
+
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    filterObat(
+                        s.toString()
+                    )
+                }
+
+                override fun afterTextChanged(
+                    s: Editable?
+                ) {
+                }
+            }
+        )
 
         val bottomNav =
             findViewById<BottomNavigationView>(
@@ -102,6 +139,7 @@ class ObatActivity : AppCompatActivity() {
             { response ->
 
                 listObat.clear()
+                listObatFull.clear()
 
                 for (i in 0 until response.length()) {
 
@@ -126,6 +164,7 @@ class ObatActivity : AppCompatActivity() {
                     )
 
                     listObat.add(obat)
+                    listObatFull.add(obat)
                 }
 
                 adapter.notifyDataSetChanged()
@@ -139,6 +178,26 @@ class ObatActivity : AppCompatActivity() {
         )
 
         requestQueue.add(request)
+    }
+
+    private fun filterObat(keyword: String) {
+        listObat.clear()
+
+        if (keyword.isEmpty()) {
+            listObat.addAll(listObatFull)
+        } else {
+            val hasil =
+                listObatFull.filter {
+                    it.idObat.lowercase()
+                        .contains(keyword.lowercase()) ||
+                            it.namaObat.lowercase()
+                                .contains(keyword.lowercase())
+                }
+
+            listObat.addAll(hasil)
+        }
+
+        adapter.notifyDataSetChanged()
     }
 
     private fun tampilkanDialogLogout() {

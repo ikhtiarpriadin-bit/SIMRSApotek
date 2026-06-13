@@ -2,6 +2,9 @@ package com.example.simrsapotek
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -17,7 +20,9 @@ class AntreanActivity : AppCompatActivity() {
 
     private lateinit var recyclerAntrean: RecyclerView
     private lateinit var adapter: AntreanAdapter
+
     private val listAntrean = mutableListOf<Antrean>()
+    private val listAntreanFull = mutableListOf<Antrean>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,24 +34,70 @@ class AntreanActivity : AppCompatActivity() {
         adapter = AntreanAdapter(listAntrean)
         recyclerAntrean.adapter = adapter
 
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        val edtSearchAntrean =
+            findViewById<EditText>(
+                R.id.edtSearchAntrean
+            )
 
-        bottomNav.selectedItemId = R.id.menu_antrean
+        edtSearchAntrean.addTextChangedListener(
+            object : TextWatcher {
+
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
+                }
+
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    filterAntrean(
+                        s.toString()
+                    )
+                }
+
+                override fun afterTextChanged(
+                    s: Editable?
+                ) {
+                }
+            }
+        )
+
+        val bottomNav =
+            findViewById<BottomNavigationView>(
+                R.id.bottomNav
+            )
+
+        bottomNav.selectedItemId =
+            R.id.menu_antrean
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
 
-                R.id.menu_antrean -> true
+                R.id.menu_antrean -> {
+                    true
+                }
 
                 R.id.menu_riwayat -> {
                     startActivity(
-                        Intent(this, RiwayatActivity::class.java)
+                        Intent(
+                            this,
+                            RiwayatActivity::class.java
+                        )
                     )
+
                     overridePendingTransition(
                         android.R.anim.fade_in,
                         android.R.anim.fade_out
                     )
+
                     finish()
+
                     true
                 }
 
@@ -74,7 +125,9 @@ class AntreanActivity : AppCompatActivity() {
             url,
             null,
             { response ->
+
                 listAntrean.clear()
+                listAntreanFull.clear()
 
                 for (i in 0 until response.length()) {
                     val jsonObject =
@@ -93,6 +146,7 @@ class AntreanActivity : AppCompatActivity() {
                     )
 
                     listAntrean.add(antrean)
+                    listAntreanFull.add(antrean)
                 }
 
                 adapter.notifyDataSetChanged()
@@ -115,6 +169,28 @@ class AntreanActivity : AppCompatActivity() {
         )
 
         requestQueue.add(request)
+    }
+
+    private fun filterAntrean(keyword: String) {
+        listAntrean.clear()
+
+        if (keyword.isEmpty()) {
+            listAntrean.addAll(listAntreanFull)
+        } else {
+            val hasil =
+                listAntreanFull.filter {
+                    it.noAntrian.lowercase()
+                        .contains(keyword.lowercase()) ||
+                            it.namaPasien.lowercase()
+                                .contains(keyword.lowercase()) ||
+                            it.idPendaftaran.lowercase()
+                                .contains(keyword.lowercase())
+                }
+
+            listAntrean.addAll(hasil)
+        }
+
+        adapter.notifyDataSetChanged()
     }
 
     private fun tampilkanDialogLogout() {

@@ -172,6 +172,10 @@ class DetailResepActivity : AppCompatActivity() {
         )
 
         body.put(
+            "nama_poli",
+            unitPoli
+        )
+        body.put(
             "obat_diberikan",
             obatDiberikan
         )

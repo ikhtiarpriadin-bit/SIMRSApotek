@@ -7,4 +7,8 @@
     <item name="txtNama" type="id" />
     <item name="txtHarga" type="id" />
     <item name="txtStok" type="id" />
+    <item name="txtPoli" type="id" />
+    <item name="txtRingkas" type="id" />
+    <item name="btnExpand" type="id" />
+    <item name="layoutDetail" type="id" />
 </resources>

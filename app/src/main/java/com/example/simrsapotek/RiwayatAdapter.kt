@@ -3,6 +3,8 @@ package com.example.simrsapotek
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -12,12 +14,14 @@ class RiwayatAdapter(
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val txtNo: TextView = itemView.findViewById(R.id.txtNo)
-        val txtIdPendaftaran: TextView = itemView.findViewById(R.id.txtIdPendaftaran)
         val txtNamaPasien: TextView = itemView.findViewById(R.id.txtNamaPasien)
-        val txtObat: TextView = itemView.findViewById(R.id.txtObat)
-        val txtTotal: TextView = itemView.findViewById(R.id.txtTotal)
-        val txtWaktu: TextView = itemView.findViewById(R.id.txtWaktu)
+        val txtPoli: TextView = itemView.findViewById(R.id.txtPoli)
+        val txtRingkas: TextView = itemView.findViewById(R.id.txtRingkas)
         val txtStatus: TextView = itemView.findViewById(R.id.txtStatus)
+        val btnExpand: ImageView = itemView.findViewById(R.id.btnExpand)
+        val layoutDetail: LinearLayout = itemView.findViewById(R.id.layoutDetail)
+        val txtIdPendaftaran: TextView = itemView.findViewById(R.id.txtIdPendaftaran)
+        val txtObat: TextView = itemView.findViewById(R.id.txtObat)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -31,15 +35,39 @@ class RiwayatAdapter(
         val riwayat = listRiwayat[position]
 
         holder.txtNo.text = (position + 1).toString()
-        holder.txtIdPendaftaran.text = riwayat.idPendaftaran
         holder.txtNamaPasien.text = riwayat.namaPasien
-        holder.txtObat.text = riwayat.obatDiberikan
-        holder.txtTotal.text = "${riwayat.jumlah} pcs"
-        holder.txtWaktu.text = riwayat.waktuPenyerahan
-        holder.txtStatus.text = "Diserahkan"
+        holder.txtPoli.text = riwayat.unitPoli
+        holder.txtRingkas.text = "${riwayat.jumlah} pcs • ${riwayat.waktuPenyerahan}"
+        holder.txtStatus.text = "Obat\nDiserahkan"
+
+        holder.txtIdPendaftaran.text = riwayat.idPendaftaran
+        holder.txtObat.text = ubahObatJadiBullet(riwayat.obatDiberikan)
+
+        holder.layoutDetail.visibility =
+            if (riwayat.isExpanded) View.VISIBLE else View.GONE
+
+        holder.btnExpand.rotation =
+            if (riwayat.isExpanded) 180f else 0f
+
+        holder.btnExpand.setOnClickListener {
+            riwayat.isExpanded = !riwayat.isExpanded
+            notifyItemChanged(position)
+        }
+
+        holder.itemView.setOnClickListener {
+            riwayat.isExpanded = !riwayat.isExpanded
+            notifyItemChanged(position)
+        }
     }
 
     override fun getItemCount(): Int {
         return listRiwayat.size
+    }
+
+    private fun ubahObatJadiBullet(obat: String): String {
+        return obat.split(",")
+            .joinToString("\n") {
+                "• ${it.trim()}"
+            }
     }
 }

@@ -2,6 +2,9 @@ package com.example.simrsapotek
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -17,7 +20,9 @@ class RiwayatActivity : AppCompatActivity() {
 
     private lateinit var recyclerRiwayat: RecyclerView
     private lateinit var adapter: RiwayatAdapter
+
     private val listRiwayat = mutableListOf<Riwayat>()
+    private val listRiwayatFull = mutableListOf<Riwayat>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +33,40 @@ class RiwayatActivity : AppCompatActivity() {
 
         adapter = RiwayatAdapter(listRiwayat)
         recyclerRiwayat.adapter = adapter
+
+        val edtSearch =
+            findViewById<EditText>(
+                R.id.edtSearchRiwayat
+            )
+
+        edtSearch.addTextChangedListener(
+            object : TextWatcher {
+
+                override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
+                }
+
+                override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
+                    filterRiwayat(
+                        s.toString()
+                    )
+                }
+
+                override fun afterTextChanged(
+                    s: Editable?
+                ) {
+                }
+            }
+        )
 
         val bottomNav =
             findViewById<BottomNavigationView>(
@@ -79,50 +118,100 @@ class RiwayatActivity : AppCompatActivity() {
         val url =
             "https://farmasi4d06.vps-poliban.my.id/backend/api/log.php"
 
-        val request = JsonObjectRequest(
-            Request.Method.GET,
-            url,
-            null,
-            { response ->
+        val request =
+            JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
+                { response ->
 
-                listRiwayat.clear()
+                    listRiwayat.clear()
+                    listRiwayatFull.clear()
 
-                val dataArray =
-                    response.getJSONArray("data")
+                    val dataArray =
+                        response.getJSONArray("data")
 
-                for (i in 0 until dataArray.length()) {
+                    for (i in 0 until dataArray.length()) {
 
-                    val obj =
-                        dataArray.getJSONObject(i)
+                        val obj =
+                            dataArray.getJSONObject(i)
 
-                    val riwayat =
-                        Riwayat(
-                            obj.getString("id_log"),
-                            obj.getString("id_pendaftaran"),
-                            obj.getString("nama_pasien"),
-                            obj.getString("obat_diberikan"),
-                            obj.getString("jumlah"),
-                            obj.getString("waktu_penyerahan")
-                        )
+                        val riwayat =
+                            Riwayat(
+                                obj.getString("id_log"),
+                                obj.getString("id_pendaftaran"),
+                                obj.getString("nama_pasien"),
+                                obj.optString("nama_poli", "Poli -"),
+                                obj.getString("obat_diberikan"),
+                                obj.getString("jumlah"),
+                                obj.getString("waktu_penyerahan")
+                            )
 
-                    listRiwayat.add(riwayat)
+                        listRiwayat.add(riwayat)
+                        listRiwayatFull.add(riwayat)
+                    }
+
+                    adapter.notifyDataSetChanged()
+                },
+                { error ->
+
+                    Toast.makeText(
+                        this,
+                        "Gagal memuat riwayat",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    error.printStackTrace()
+                }
+            )
+
+        Volley.newRequestQueue(this)
+            .add(request)
+    }
+
+    private fun filterRiwayat(
+        keyword: String
+    ) {
+
+        listRiwayat.clear()
+
+        if (keyword.isEmpty()) {
+
+            listRiwayat.addAll(
+                listRiwayatFull
+            )
+
+        } else {
+
+            val hasil =
+                listRiwayatFull.filter {
+
+                    it.namaPasien.contains(
+                        keyword,
+                        ignoreCase = true
+                    )
+
+                            ||
+
+                            it.idPendaftaran.contains(
+                                keyword,
+                                ignoreCase = true
+                            )
+
+                            ||
+
+                            it.obatDiberikan.contains(
+                                keyword,
+                                ignoreCase = true
+                            )
                 }
 
-                adapter.notifyDataSetChanged()
-            },
-            { error ->
+            listRiwayat.addAll(
+                hasil
+            )
+        }
 
-                Toast.makeText(
-                    this,
-                    "Gagal memuat riwayat",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                error.printStackTrace()
-            }
-        )
-
-        Volley.newRequestQueue(this).add(request)
+        adapter.notifyDataSetChanged()
     }
 
     private fun tampilkanDialogLogout() {

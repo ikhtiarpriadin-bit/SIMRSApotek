@@ -11,12 +11,21 @@
     android:padding="16dp">
 
     <TextView
+        android:id="@+id/txtIdObatDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1"
+        android:textColor="@color/black"
+        android:textSize="13sp" />
+
+    <TextView
         android:id="@+id/txtNamaObatDetail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:text="Cetirizine 10mg"
         android:textColor="#111111"
-        android:textSize="16sp"
+        android:textSize="17sp"
         android:textStyle="bold" />
 
     <TextView
@@ -24,8 +33,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Jumlah: 2"
-        android:textColor="#666666"
-        android:textSize="13sp" />
+        android:text="Jumlah : 2"
+        android:textColor="#555555"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/txtKeteranganObatDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Minum setelah makan"
+        android:textColor="#1C4D8D"
+        android:textSize="14sp"
+        android:textStyle="italic" />
 
 </LinearLayout>

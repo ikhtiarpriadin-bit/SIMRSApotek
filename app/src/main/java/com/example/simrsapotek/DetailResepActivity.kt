@@ -1,5 +1,6 @@
 package com.example.simrsapotek
 
+import com.android.volley.toolbox.JsonArrayRequest
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -75,6 +76,7 @@ class DetailResepActivity : AppCompatActivity() {
         txtIdPendaftaran.text = idPendaftaran
 
         tampilkanObat(obatJson)
+        ambilDetailResep()
 
         btnBack.setOnClickListener {
             finish()
@@ -97,14 +99,73 @@ class DetailResepActivity : AppCompatActivity() {
 
             val obat =
                 ObatResep(
+                    "",
                     item.getString("nama_obat"),
-                    item.getInt("jumlah")
+                    item.getInt("jumlah"),
+                    ""
                 )
 
             listObat.add(obat)
         }
 
         adapter.notifyDataSetChanged()
+    }
+
+    private fun ambilDetailResep() {
+        val url =
+            "https://farmasi4d06.vps-poliban.my.id/backend/api/detail.php"
+
+        val request =
+            JsonArrayRequest(
+                Request.Method.GET,
+                url,
+                null,
+                { response ->
+
+                    val listDetail =
+                        mutableListOf<JSONObject>()
+
+                    for (i in 0 until response.length()) {
+                        val obj =
+                            response.getJSONObject(i)
+
+                        if (obj.getString("id_pendaftaran") == idPendaftaran) {
+                            listDetail.add(obj)
+                        }
+                    }
+
+                    for (i in listObat.indices) {
+
+                        if (i < listDetail.size) {
+
+                            val detail =
+                                listDetail[i]
+
+                            val obatLama =
+                                listObat[i]
+
+                            listObat[i] =
+                                ObatResep(
+                                    detail.getString("id_obat"),
+                                    obatLama.namaObat,
+                                    obatLama.jumlah,
+                                    detail.optString(
+                                        "keterangan",
+                                        ""
+                                    )
+                                )
+                        }
+                    }
+
+                    adapter.notifyDataSetChanged()
+                },
+                { error ->
+                    error.printStackTrace()
+                }
+            )
+
+        Volley.newRequestQueue(this)
+            .add(request)
     }
 
     private fun tampilkanKonfirmasiSerahkan() {

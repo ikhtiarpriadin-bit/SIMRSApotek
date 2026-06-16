@@ -43,12 +43,21 @@ class EditObatActivity : AppCompatActivity() {
         val harga = intent.getStringExtra("harga_jual") ?: ""
 
         edtNamaObat.setText(nama)
+
         edtStok.setText(
             stok.replace("Stok: ", "")
         )
-        edtHarga.setText(
-            harga.replace("Rp ", "").replace(".00", "")
-        )
+
+        val hargaBersih =
+            harga
+                .replace("Rp", "")
+                .replace(" ", "")
+                .replace(".", "")
+                .replace(",00", "")
+                .replace(".00", "")
+                .trim()
+
+        edtHarga.setText(hargaBersih)
 
         btnBack.setOnClickListener {
             finish()

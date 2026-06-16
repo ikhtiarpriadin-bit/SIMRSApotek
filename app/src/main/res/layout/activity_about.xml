@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EDF1F6">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:text="Tentang RS Delta"
+            android:textColor="#1C4D8D"
+            android:textSize="24sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="RS Delta hadir sebagai solusi layanan kesehatan modern yang mengutamakan kenyamanan, kecepatan, dan keamanan pasien melalui sistem digital terintegrasi.\n\nKami berkomitmen memberikan pelayanan medis terbaik dengan dukungan tenaga kesehatan profesional, fasilitas modern, serta akses layanan yang mudah dijangkau kapan saja dan di mana saja.\n\nDengan semangat 'Dedikasi Untuk Kesembuhan', kami terus berinovasi untuk menghadirkan pelayanan kesehatan yang cepat, aman, dan terpercaya bagi masyarakat."
+            android:textColor="#444444"
+            android:textSize="15sp"/>
+
+        <Button
+            android:id="@+id/btnKembali"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/button_primary"
+            android:text="Kembali ke Login"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"/>
+
+    </LinearLayout>
+
+</ScrollView>

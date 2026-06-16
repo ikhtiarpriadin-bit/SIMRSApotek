@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
@@ -16,6 +17,7 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var edtEmail: EditText
     private lateinit var edtPassword: EditText
     private lateinit var btnLogin: Button
+    private lateinit var txtTentangKami: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +26,16 @@ class LoginActivity : AppCompatActivity() {
         edtEmail = findViewById(R.id.edtEmail)
         edtPassword = findViewById(R.id.edtPassword)
         btnLogin = findViewById(R.id.btnLogin)
+        txtTentangKami = findViewById(R.id.txtTentangKami)
+
+        txtTentangKami.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    AboutActivity::class.java
+                )
+            )
+        }
 
         btnLogin.setOnClickListener {
             val email = edtEmail.text.toString().trim()
@@ -56,7 +68,7 @@ class LoginActivity : AppCompatActivity() {
             { response ->
 
                 val status =
-                    response.getString("status")
+                    response.optString("status")
 
                 if (status == "success") {
                     val data =
@@ -99,7 +111,7 @@ class LoginActivity : AppCompatActivity() {
                     val message =
                         response.optString(
                             "message",
-                            "Login gagal"
+                            "Email atau password salah"
                         )
 
                     Toast.makeText(
@@ -110,9 +122,30 @@ class LoginActivity : AppCompatActivity() {
                 }
             },
             { error ->
+
+                val statusCode =
+                    error.networkResponse?.statusCode
+
+                val responseBody =
+                    error.networkResponse?.data?.let {
+                        String(it)
+                    }
+
+                println("LOGIN STATUS = $statusCode")
+                println("LOGIN BODY = $responseBody")
+
+                val pesan =
+                    if (statusCode == 400 || statusCode == 401) {
+                        "Email atau password salah"
+                    } else if (statusCode == 500) {
+                        "Server sedang bermasalah"
+                    } else {
+                        "Gagal terhubung ke server"
+                    }
+
                 Toast.makeText(
                     this,
-                    "Gagal terhubung ke server",
+                    pesan,
                     Toast.LENGTH_SHORT
                 ).show()
 
